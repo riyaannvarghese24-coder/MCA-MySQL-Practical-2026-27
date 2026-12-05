@@ -1,43 +1,25 @@
+
+
+-- Database: college_db
+
 USE college_db;
 
--- Exercise 1: Update Arun Kumar's department
+-- 1. Check existing table structures
+DESCRIBE student;
+DESCRIBE department;
 
-UPDATE student
-SET department_id = 2
-WHERE  student_id = 1;
+-- 2. Add phone_number column to student table
+ALTER TABLE student
+ADD COLUMN phone_number VARCHAR(15);
 
+-- 3. Modify student_name column size
+ALTER TABLE student
+MODIFY COLUMN student_name VARCHAR(100);
 
--- Check updated student record
+-- 4. Drop building column from department table
+ALTER TABLE department
+DROP COLUMN building;
 
-SELECT * FROM student
-WHERE student_name = 'Priya Sharma';
-
-
--- Exercise 2: Increase all course fees by 10%
-
-UPDATE course
-SET fee = fee * 1.10;
-
-
--- Display updated course fees
-
-SELECT course_name, fee
-FROM course;
-
-
--- Exercise 3: Delete Amit Singh's record
-
-DELETE FROM student
-WHERE student_name = 'Amit Singh';
-
-
--- Check student records
-
-SELECT * FROM student;
-
-
--- Exercise 4: Try deleting Science department
-UPDATE student SET department_id = 1 WHERE department_id = 2;
-DELETE FROM department
-WHERE department_id = 2;
-
+-- 5. Verify the changes
+DESCRIBE student;
+DESCRIBE department;
