@@ -48,19 +48,24 @@ Expected Result: The database is created and selected successfully.
 
 Tables
 
-Table	Purpose
+Table         	Purpose
 
 department	Stores department information
 
-doctor	Stores doctor information
+doctor	    Stores doctor information
 
-patient	Stores patient information
+patient	    Stores patient information
 
 appointment	Stores appointment information
 
+
 Screenshot – Database and Tables
 
-
+<img width="1733" height="775" alt="scenario_tables" src="https://github.com/user-attachments/assets/9dd14e84-a0e3-4e44-a287-7ce9e13556f0" />
+<img width="1738" height="787" alt="scenario_department" src="https://github.com/user-attachments/assets/031a4505-cbf2-4142-8333-bd0fb062d05b" />
+<img width="1793" height="767" alt="scenario_doctor" src="https://github.com/user-attachments/assets/73352ef0-162f-482f-9004-0e39afead7d4" />
+<img width="1613" height="782" alt="scenario_patient" src="https://github.com/user-attachments/assets/82d489ad-d89b-4ef5-8407-a0673dd29651" />
+<img width="1825" height="742" alt="scenario_appointnment" src="https://github.com/user-attachments/assets/92a4e676-1726-4023-9dae-fc9e75e9aeb7" />
 
 
 
@@ -171,10 +176,12 @@ Expected Result: The records are stored successfully if all constraints are sati
 
 
 Screenshot – Inserted Records
+<img width="1808" height="748" alt="scenario_insert_department" src="https://github.com/user-attachments/assets/e6011123-fb53-4169-90ac-28ee17bb3a01" />
+<img width="1826" height="775" alt="scenario_insert_patient" src="https://github.com/user-attachments/assets/3f90beaf-3d99-4ce7-b74d-b32ab14161ff" />
+<img width="1747" height="735" alt="scenario_insert_doctor" src="https://github.com/user-attachments/assets/05f8af5a-35a4-4c5c-9eb5-90e34a1082dd" />
+<img width="1826" height="775" alt="scenario_insert_patient" src="https://github.com/user-attachments/assets/c654d4e6-ac05-467e-8c39-056e392e6fad" />
 
 
-
-Screenshot 2026-12-07 112526 Screenshot 2026-12-07 112612 image image
 
 5\. Constraint Testing and Error Handling
 
@@ -182,15 +189,15 @@ This section demonstrates how the database handles invalid data.
 
 
 
-Test	Problem	Expected MySQL result
+Test    	Problem	Expected MySQL                             result
 
 Foreign key test	Referencing a non-existing department ID	Error 1452
 
-CHECK test	Inserting an invalid blood group	Error 3819
+CHECK test	Inserting an invalid blood group	              Error 3819
 
-UNIQUE test	Inserting a duplicate phone number	Error 1062
+UNIQUE test	Inserting a duplicate phone number	            Error 1062
 
-NOT NULL test	Leaving a required column empty	NOT NULL constraint error
+NOT NULL test	Leaving a required column empty	              NOT NULL constraint error
 
 Why did these errors occur?
 
@@ -200,9 +207,8 @@ These errors are not database failures. They show that the constraints are worki
 
 Screenshots – Constraint Testing
 
+<img width="1877" height="976" alt="scenario_testing" src="https://github.com/user-attachments/assets/968d79c8-b587-4c39-b20b-6d5324a271ab" />
 
-
-Screenshot 2026-12-07 112826
 
 6\. Verifying the Database
 
