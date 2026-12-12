@@ -2,10 +2,10 @@
 
 ## 1. Practical Overview
    
-Date: 12 December 2026
-Student: Riya Ann Varghese
-Register Number: 26PMC145
-Database: college_db
+**Date:** 12 December 2026
+**Student:** Riya Ann Varghese
+**Register Number:** 26PMC145
+**Database:** college_db
 
 ## Aim
 To understand and perform Indexing, DROP INDEX, and TRUNCATE operations in MySQL using the College database.
@@ -107,11 +107,13 @@ Expected Result: The student table structure is displayed even though all record
 
 ## 6. Difference Between DROP INDEX, TRUNCATE, and DROP TABLE
    
-Operation             	Purpose
-DROP INDEX	    Removes an index from a table.
-TRUNCATE	      Removes all records but preserves the table structure.
-DROP TABLE	    Removes the entire table, including its structure and records.
+## 6. Difference Between DROP INDEX, TRUNCATE, and DROP TABLE
 
+| Operation | Purpose |
+|---|---|
+| DROP INDEX | Removes an index from a table. |
+| TRUNCATE | Removes all records but preserves the table structure. |
+| DROP TABLE | Removes the entire table, including its structure and records. |
 
 ## 7. What We Learned
 How to select an existing database in MySQL.
