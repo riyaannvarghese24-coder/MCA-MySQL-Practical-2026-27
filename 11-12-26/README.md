@@ -1,258 +1,138 @@
-CityCare Hospital Database – MySQL Practical
+#College Database – MySQL Practical (Indexing and TRUNCATE)
 
-1\. Practical Overview
-
-Date: 04 December 2026
-
+##1. Practical Overview
+   
+Date: 12 December 2026
 Student: Riya Ann Varghese
-
 Register Number: 26PMC145
+Database: college_db
 
-Database: citycare\_db
+##Aim
+To understand and perform Indexing, DROP INDEX, and TRUNCATE operations in MySQL using the College database.
 
+##Problem Statement
+When working with a database, searching records can become slower as the amount of data increases. Sometimes, unnecessary indexes also need to be removed. Additionally, there may be situations where all records in a table need to be deleted without removing the table structure.
 
+##Solution
+We use MySQL indexing to improve data retrieval, DROP INDEX to remove an existing index, and TRUNCATE to remove all records while preserving the table structure
 
-Aim
+##2. Database Selection
+   
+###Database
+Database: college_db
 
-To create a hospital database using MySQL and understand how SQL constraints maintain data accuracy and consistency.
+Explanation: The existing College database is selected to perform indexing and truncation operations.
 
+Expected Result: The College database is selected successfully.
 
+Screenshot – Database Selection
 
-Problem Statement
+##3. Indexing
 
-A hospital needs to maintain information about its departments, doctors, patients, and appointments. Without proper database rules, duplicate information, invalid values, and incorrect relationships may be stored.
+###3.1 Creating an Index
+Problem: Searching for records in a large table may take more time.
 
+Solution: INDEXING creates a data structure that helps MySQL locate records more efficiently. In this practical, an index is created on the email column of the student table.
 
+Expected Result: The index is created successfully.
+<img width="1886" height="985" alt="indexing_01" src="https://github.com/user-attachments/assets/7a24f220-2c85-429e-876d-0e509a2be2cc" />
 
-Solution
+###3.2 Displaying the Index
+Purpose: To verify whether the index has been created successfully.
 
-We create a relational database with four tables and apply SQL constraints to prevent invalid data.
+Explanation: SHOW INDEX displays the index information available in the selected table.
 
+Expected Result: The created student email index is displayed.
+<img width="1887" height="988" alt="indexing_02" src="https://github.com/user-attachments/assets/dbf20001-681b-429c-9826-2de7dde9d0e3" />
 
+##4. DROP INDEX
 
-2\. Database and Table Creation
+###Removing an Index
+Problem: An index may become unnecessary when it is no longer required.
 
-Database
+Solution: DROP INDEX removes an existing index from a table without deleting the table records.
 
-CREATE DATABASE citycare\_db;
+Expected Result: The selected index is removed successfully.
+<img width="1902" height="985" alt="indexing_03" src="https://github.com/user-attachments/assets/d80158b1-b809-411f-9a1c-3cc5942a5dec" />
 
-USE citycare\_db;
+Verifying the Removed Index
+Purpose: To confirm that the index has been removed.
 
-Explanation: Creates the hospital database and selects it for further operations.
+Explanation: The index information is displayed again to verify the changes.
 
+Expected Result: The previously created student email index is no longer displayed.
+<img width="1896" height="983" alt="indexing_04" src="https://github.com/user-attachments/assets/35538991-1dde-472a-84a4-f612d7f7b894" />
 
 
-Expected Result: The database is created and selected successfully.
+##5. TRUNCATE Operation
+###5.1 Viewing Records Before TRUNCATE
+Purpose: To check the existing records in the student table before truncation.
 
+Explanation: The SELECT statement displays the records currently stored in the table.
 
+Expected Result: The existing student records are displayed.
+<img width="1898" height="1011" alt="indexing_05" src="https://github.com/user-attachments/assets/a7f6a296-08e6-45d0-9d14-40ba510e7054" />
 
-Tables
 
-Table	Purpose
+###5.2 Counting Records Before TRUNCATE
+Purpose: To identify the total number of records before truncation.
 
-department	Stores department information
+Explanation: COUNT is used to calculate the total number of records in the student table.
 
-doctor	Stores doctor information
+Expected Result: The total number of existing student records is displayed.
 
-patient	Stores patient information
+###5.3 Performing TRUNCATE
+Problem: Sometimes all records need to be removed from a table while keeping its structure.
 
-appointment	Stores appointment information
+Solution: TRUNCATE removes all records from the student table. Unlike DROP TABLE, it does not remove the table itself.
 
-Screenshot – Database and Tables
+Expected Result: All records are deleted successfully.
 
+###5.4 Verifying Records After TRUNCATE
+Purpose: To check whether all student records have been removed.
 
+Explanation: The student table is checked again after truncation.
 
+Expected Result: No student records are displayed, and the record count becomes zero.
+<img width="1901" height="1016" alt="indexing_06" src="https://github.com/user-attachments/assets/33358a19-d622-4a82-b998-9db8eb15ed0a" />
 
+###5.5 Verifying the Table Structure
+Purpose: To confirm that the student table still exists after truncation.
 
-3\. SQL Constraints Used
+Explanation: The table structure is examined to verify that its columns and definitions remain available.
 
-3.1 PRIMARY KEY
+Expected Result: The student table structure is displayed even though all records have been removed.
+<img width="1882" height="977" alt="indexing_07" src="https://github.com/user-attachments/assets/0c353fa4-7c02-4ac3-bf72-cfd214d8f581" />
 
-Problem: Two records should not have the same primary ID.
 
-
-
-Solution: PRIMARY KEY uniquely identifies each record.
-
-
-
-Expected Result: Duplicate primary key values are rejected.
-
-
-
-3.2 AUTO\_INCREMENT
-
-Purpose: Automatically generates a new ID when a record is inserted.
-
-
-
-Expected Result: MySQL generates the next available ID.
-
-
-
-3.3 NOT NULL
-
-Problem: Important information should not be left empty.
-
-
-
-Solution: NOT NULL prevents inserting NULL into a required column.
-
-
-
-Expected Result: MySQL rejects the insertion when a required value is missing.
-
-
-
-3.4 UNIQUE
-
-Problem: Duplicate phone numbers should not be accepted where uniqueness is required.
-
-
-
-Solution: UNIQUE prevents duplicate values in the specified column.
-
-
-
-Expected Result: MySQL returns duplicate-entry error 1062.
-
-
-
-3.5 FOREIGN KEY
-
-Problem: A doctor should not be assigned to a department that does not exist.
-
-
-
-Solution: FOREIGN KEY connects related tables and checks whether the referenced record exists.
-
-
-
-Expected Result: MySQL rejects an invalid reference with error 1452.
-
-
-
-3.6 CHECK
-
-Problem: Invalid values, such as an unsupported blood group, should not be accepted.
-
-
-
-Solution: CHECK validates data against a specified condition.
-
-
-
-Expected Result: MySQL returns check constraint error 3819 when the condition is violated.
-
-
-
-3.7 DEFAULT
-
-Purpose: Automatically assigns a predefined value when an optional column is not provided.
-
-
-
-Expected Result: MySQL inserts the default value.
-
-
-
-4\. Inserting Sample Records
-
-Insert sample records into the department, doctor, patient, and appointment tables.
-
-
-
-Explanation: INSERT INTO is used to add new records to a table.
-
-
-
-Expected Result: The records are stored successfully if all constraints are satisfied.
-
-
-
-Screenshot – Inserted Records
-
-
-
-Screenshot 2026-12-07 112526 Screenshot 2026-12-07 112612 image image
-
-5\. Constraint Testing and Error Handling
-
-This section demonstrates how the database handles invalid data.
-
-
-
-Test	Problem	Expected MySQL result
-
-Foreign key test	Referencing a non-existing department ID	Error 1452
-
-CHECK test	Inserting an invalid blood group	Error 3819
-
-UNIQUE test	Inserting a duplicate phone number	Error 1062
-
-NOT NULL test	Leaving a required column empty	NOT NULL constraint error
-
-Why did these errors occur?
-
-These errors are not database failures. They show that the constraints are working and preventing invalid records from being inserted.
-
-
-
-Screenshots – Constraint Testing
-
-
-
-Screenshot 2026-12-07 112826
-
-6\. Verifying the Database
-
-SHOW TABLES;
-
-
-
-SELECT \* FROM department;
-
-SELECT \* FROM doctor;
-
-SELECT \* FROM patient;
-
-SELECT \* FROM appointment;
-
-Explanation: SELECT retrieves records from the tables. SHOW TABLES displays the tables available in the selected database.
-
-
-
-Expected Result: The database tables and their stored records are displayed.
-
-
-
-7\. What We Learned
-
-How to create a database and tables in MySQL.
-
-How to establish relationships between tables.
-
-How to use PRIMARY KEY and FOREIGN KEY.
-
-How to apply NOT NULL, UNIQUE, CHECK, DEFAULT, and AUTO\_INCREMENT.
-
-How to test database constraints.
-
-How to identify and understand MySQL error messages.
-
-How constraints help maintain data integrity.
-
-8\. Conclusion
-
-The CityCare Hospital Database practical demonstrates how MySQL can be used to create and manage a relational database. By applying SQL constraints and testing invalid records, we understand how a database prevents duplicate, incomplete, and inconsistent information.
-
-
+##6. Difference Between DROP INDEX, TRUNCATE, and DROP TABLE
+   
+Operation             	Purpose
+DROP INDEX	    Removes an index from a table.
+TRUNCATE	      Removes all records but preserves the table structure.
+DROP TABLE	    Removes the entire table, including its structure and records.
+
+
+##7. What We Learned
+How to select an existing database in MySQL.
+How to create an index on a table column.
+How indexing helps improve data retrieval performance.
+How to display existing indexes.
+How to remove an index using DROP INDEX.
+How to remove all records using TRUNCATE.
+How to verify records before and after truncation.
+How to verify that the table structure remains after TRUNCATE.
+The difference between DROP INDEX, TRUNCATE, and DROP TABLE.
+
+
+##8. Conclusion
+In this practical, I performed Indexing, DROP INDEX, and TRUNCATE operations using the College database. I understood how indexing helps improve data retrieval, how an existing index can be removed, and how TRUNCATE deletes all records while preserving the table structure.
 
 Technology Used: MySQL
-
-Practical: CityCare Hospital Database
-
+Practical: College Database – Indexing and TRUNCATE
 Prepared by: Riya Ann Varghese
-
 Register Number: 26PMC145
+
+
+
 
