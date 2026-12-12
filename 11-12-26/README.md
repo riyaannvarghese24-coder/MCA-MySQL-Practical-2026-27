@@ -1,10 +1,10 @@
 # College Database – MySQL Practical (Indexing and TRUNCATE)
 
 ## 1. Practical Overview
-   
-**Date:** 12 December 2026
-**Student:** Riya Ann Varghese
-**Register Number:** 26PMC145
+
+**Date:** 12 December 2026  
+**Student:** Riya Ann Varghese  
+**Register Number:** 26PMC145  
 **Database:** college_db
 
 ## Aim
