@@ -130,10 +130,10 @@ The difference between DROP INDEX, TRUNCATE, and DROP TABLE.
 ## 8. Conclusion
 In this practical, I performed Indexing, DROP INDEX, and TRUNCATE operations using the College database. I understood how indexing helps improve data retrieval, how an existing index can be removed, and how TRUNCATE deletes all records while preserving the table structure.
 
-Technology Used: MySQL
-Practical: College Database – Indexing and TRUNCATE
-Prepared by: Riya Ann Varghese
-Register Number: 26PMC145
+**Technology Used:** MySQL  
+**Practical:** College Database – Indexing and TRUNCATE  
+**Prepared by:** Riya Ann Varghese  
+**Register Number:** 26PMC145
 
 
 
